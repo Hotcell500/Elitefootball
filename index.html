@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EFOOTBALL ELITE – Tournament Manager</title>
+  <meta name="description" content="Manage. Compete. Celebrate. Offline-first football tournament manager.">
+  <meta name="theme-color" content="#0b1530">
+  <script>try{var m=localStorage.getItem("efe-theme"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";document.documentElement.style.colorScheme=d?"dark":"light"}catch(e){}</script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/app-icon-192.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/tournaments.css">
+  <link rel="stylesheet" href="css/teams.css">
+  <link rel="stylesheet" href="css/fixtures.css">
+  <link rel="stylesheet" href="css/matchdays.css">
+  <link rel="stylesheet" href="css/results.css">
+  <link rel="stylesheet" href="css/standings.css">
+  <link rel="stylesheet" href="css/statistics.css">
+  <link rel="stylesheet" href="css/graphics-studio.css">
+  <link rel="stylesheet" href="css/data-management.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/insights.css">
+  <link rel="stylesheet" href="css/custom-select.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/ai.css">
+  <link rel="stylesheet" href="css/design.css">
+  <link rel="stylesheet" href="css/dark-auto.css">
+  <link rel="stylesheet" href="css/dark.css">
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" id="brand-mark"></div>
+        <div class="brand-text"><strong>EFOOTBALL <em>ELITE</em></strong><span>Tournament Manager</span></div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot"><span class="tagline">Manage. Compete. Celebrate. <b class="app-ver">v1.24.0</b></span><span class="offline-pill" id="offline-pill">Offline ready</span></div>
+    </aside>
+    <button class="sb-toggle" id="sb-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"></button>
+    <div class="sidebar-scrim" id="scrim"></div>
+    <div class="app-main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu"></button>
+        <div class="topbar-title" id="page-title">Dashboard</div>
+        <div class="topbar-tools">
+          <button class="icon-btn theme-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"></button>
+          <label class="tsel"><span>Tournament</span><select id="tournament-select" aria-label="Active tournament"></select></label>
+          <span class="save-indicator" id="save-indicator" title="Every change is saved to the local database immediately"><i></i><span>Auto-save on</span></span>
+        </div>
+      </header>
+      <main class="view" id="view" tabindex="-1"><div class="boot">Loading EFOOTBALL ELITE…</div></main>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+# EFOOTBALL ELITE on Netlify. Static site + three small functions (public sharing).
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Public visitor page for shared tournaments: /tournament/<share id>
+[[redirects]]
+  from = "/tournament/*"
+  to = "/public/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/tournament"
+  to = "/public/index.html"
+  status = 200
+
+# The organiser app is hash-routed (#/dashboard ...), so it needs no catch-all rewrite.
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# No hashed filenames in this project: always revalidate so a deploy shows up immediately, the service worker handles offline use.
+[[headers]]
+  for = "/service-worker.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/public/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
